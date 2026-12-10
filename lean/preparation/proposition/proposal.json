@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, define the Pascalian polynomial $P_n(z)$ by\n$$\n\\langle n,k\\rangle=\\binom{n}{\\lfloor(n-k)/2\\rfloor}\\quad(0\\le k\\le n),\\qquad\nP_n(z)=\\sum_{k=0}^{n}\\langle n,k\\rangle z^{n-k}.\n$$",
+      "id": "pascalian-polynomial",
+      "lean_fragment": "noncomputable def levensPascalianPolynomial (n : ℕ) : ℚ[X] :=\n  ∑ k ∈ Finset.range (n + 1), C ((n.choose ((n - k) / 2) : ℕ) : ℚ) * X ^ (n - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Galois group is the group of $\\mathbb{Q}$-automorphisms of the splitting field.",
+      "id": "rational-galois-group",
+      "lean_fragment": "(levensPascalianPolynomial (2 * m + 1)).Gal ≃* levensPascalianHyperoctahedral m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group $B_m$ consists of the permutations of $\\{1,\\ldots,m\\}\\times\\{+1,-1\\}$ commuting with $(i,\\varepsilon)\\mapsto(i,-\\varepsilon)$.",
+      "id": "signed-permutations",
+      "lean_fragment": "def levensPascalianSignFlip (m : ℕ) : Equiv.Perm (Fin m × Bool) :=\n  Equiv.prodCongr (Equiv.refl (Fin m)) (Equiv.swap false true)\n\ndef levensPascalianHyperoctahedral (m : ℕ) : Subgroup (Equiv.Perm (Fin m × Bool)) :=\n  Subgroup.centralizer {levensPascalianSignFlip m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Levens conjectured that for every integer $m\\ge 1$ the Galois group over $\\mathbb{Q}$ of $P_{2m+1}(z)$ is isomorphic to the $m$th hyperoctahedral group $B_m$.",
+      "id": "odd-index-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    Nonempty ((levensPascalianPolynomial (2 * m + 1)).Gal ≃* levensPascalianHyperoctahedral m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank-zero case is automatic since $P_1(z)=1+z$ has a trivial Galois group and $B_0$ is trivial.",
+      "id": "rank-zero-boundary",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    Nonempty ((levensPascalianPolynomial (2 * m + 1)).Gal ≃* levensPascalianHyperoctahedral m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4757c99e6650216f999b3bbedc7968070746f76",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the Pascalian polynomial directly from the coefficients and states the rational Galois-group conjecture as a group isomorphism at each positive rank. Rank zero follows from the linear polynomial.",
+      "credit": "Owen Levens proposed the odd-index clause of Conjecture 6.4 in arXiv:2511.03082v1. The separately cited fixed TrureTuring declaration refutes that clause at rank 24.",
+      "motivation": "The odd-index factorization gives pairs of opposite roots and the rational root −1. The conjecture asks whether the Galois group realizes every permutation of the pairs with every choice of sign changes.",
+      "statement": "For each integer $n\\ge 0$, define the Pascalian polynomial $P_n(z)$ by\n$$\n\\langle n,k\\rangle=\\binom{n}{\\lfloor(n-k)/2\\rfloor}\\quad(0\\le k\\le n),\\qquad\nP_n(z)=\\sum_{k=0}^{n}\\langle n,k\\rangle z^{n-k}.\n$$\nLevens conjectured that for every integer $m\\ge 1$ the Galois group over $\\mathbb{Q}$ of $P_{2m+1}(z)$ is isomorphic to the $m$th hyperoctahedral group $B_m$.",
+      "title": "Levens’s Conjecture 6.4 on odd-index Pascalian Galois groups"
+    },
+    "zh": {
+      "contribution": "Lean 直接从系数定义 Pascalian 多项式，把原猜想陈述为每个正整数秩上的有理伽罗瓦群与超八面体群同构。秩零的结论由一次多项式直接得到。",
+      "credit": "Owen Levens 在 arXiv:2511.03082v1 的猜想 6.4 中提出奇数下标条款。另行引用的 TrureTuring 固定声明给出了秩 24 的否证。",
+      "motivation": "奇数下标的因式分解给出成对的相反根和有理根 −1。猜想询问伽罗瓦群能否实现对这些根对的任意置换及对各根对独立变号。",
+      "statement": "对每个整数 $n\\ge 0$，定义 Pascalian 多项式 $P_n(z)$ 如下。\n$$\n\\langle n,k\\rangle=\\binom{n}{\\lfloor(n-k)/2\\rfloor}\\quad(0\\le k\\le n),\\qquad\nP_n(z)=\\sum_{k=0}^{n}\\langle n,k\\rangle z^{n-k}.\n$$\nLevens 猜想，对每个整数 $m\\ge 1$，$P_{2m+1}(z)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于秩为 $m$ 的超八面体群 $B_m$。",
+      "title": "Levens 猜想 6.4 的奇数下标条款（Pascalian 多项式的伽罗瓦群）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042037-F512-levens-odd-pascalian-galois-groups",
+  "review_scope": {
+    "boundary_cases": "For rank zero the polynomial P_1 is 1+z and the signed set is empty, so both groups are trivial. The Lean target starts at rank one.",
+    "correspondence": {
+      "conclusion": "For every positive rank m, the rational Galois group of the odd-index Pascalian polynomial P_{2m+1} is isomorphic to B_m.",
+      "correspondence": "The finite sum, the base field, the sign-flip centralizer, the odd index and the existence of a group isomorphism match the frozen text and the cited paper.",
+      "definitions": "The coefficient formula uses the stated floor and the exponent n−k. The target takes the splitting-field automorphism group over ℚ and models the hyperoctahedral group by signed permutations.",
+      "hypotheses": "The rank ranges over positive integers. A nonnegative interpretation of the original rank allows zero, whose conclusion is automatic.",
+      "reviewer": "site-review-n2VLXDfJZ9OUzmmhjETvOnXyMJcxLmmHbqxmJ6Q9TwA",
+      "scope": "The assertion concerns the odd-index sentence. The even-index sentence, Conjecture 6.3 and the classification requested in §7 are separate questions.",
+      "source_statement": "The requested assertion is the second sentence of Conjecture 6.4, §6.2 of arXiv:2511.03082v1, p. 20. Section 1 gives the defining coefficients and polynomial on p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the polynomial and the signed permutation group locally. A fixed TrureTuring import is used in the separate solution only.",
+    "domains": "The polynomial index and sum index are natural numbers. Coefficients lie in ℚ, while the Galois group acts on the splitting field and B_m acts on the signed labels.",
+    "nonvacuity": "Every positive rank supplies a polynomial and a signed permutation group, with no auxiliary hypothesis. The disproof’s rank 24 is within the quantified range.",
+    "preparer": "site-publication-d4757c99e6650216f999b3bbedc7968070746f76",
+    "reviewer": "site-review-n2VLXDfJZ9OUzmmhjETvOnXyMJcxLmmHbqxmJ6Q9TwA",
+    "source_sha256": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1",
+    "target_digest": "9d2710ad1cb438c4c850d1082bd9f6e8e89460ffb70aedf3820ceacf85e5c113"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Owen Levens"
+    ],
+    "locator": "§6.2, Conjecture 6.4, second sentence (printed and PDF p. 20). Definitions in §1 (p. 1) and the odd-index factorization in §4 (p. 10).",
+    "path": "README.md",
+    "prior_credit": "Owen Levens formulated the conjecture in arXiv:2511.03082v1. The cited TrureTuring declaration supplies a formal refutation of the odd-index clause using the counterexample at m = 24, n = 49.",
+    "revision": "d4757c99e6650216f999b3bbedc7968070746f76",
+    "sha256": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1"
+  },
+  "source_digest": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1",
+  "sources": {
+    "README.md": {
+      "sha256": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\nopen Polynomial\n\nnoncomputable def levensPascalianPolynomial (n : ℕ) : ℚ[X] :=\n  ∑ k ∈ Finset.range (n + 1), C ((n.choose ((n - k) / 2) : ℕ) : ℚ) * X ^ (n - k)\n\ndef levensPascalianSignFlip (m : ℕ) : Equiv.Perm (Fin m × Bool) :=\n  Equiv.prodCongr (Equiv.refl (Fin m)) (Equiv.swap false true)\n\ndef levensPascalianHyperoctahedral (m : ℕ) : Subgroup (Equiv.Perm (Fin m × Bool)) :=\n  Subgroup.centralizer {levensPascalianSignFlip m}\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    Nonempty ((levensPascalianPolynomial (2 * m + 1)).Gal ≃* levensPascalianHyperoctahedral m)\n",
+    "state": "preparing",
+    "target_digest": "9d2710ad1cb438c4c850d1082bd9f6e8e89460ffb70aedf3820ceacf85e5c113"
+  },
+  "target_id": "proposition"
+}

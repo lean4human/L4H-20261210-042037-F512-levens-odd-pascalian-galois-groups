@@ -24,6 +24,30 @@
           "value": "该猜想询问伽罗瓦自同构能否实现所有相反根对的置换，以及对每对根独立变号的所有组合。"
         }
       },
+      "review": {
+        "boundary_cases": "For rank zero the polynomial P_1 is 1+z and the signed set is empty, so both groups are trivial. The Lean target starts at rank one.",
+        "correspondence": {
+          "conclusion": "For every positive rank m, the rational Galois group of the odd-index Pascalian polynomial P_{2m+1} is isomorphic to B_m.",
+          "correspondence": "The finite sum, the base field, the sign-flip centralizer, the odd index and the existence of a group isomorphism match the frozen text and the cited paper.",
+          "definitions": "The coefficient formula uses the stated floor and the exponent n−k. The target takes the splitting-field automorphism group over ℚ and models the hyperoctahedral group by signed permutations.",
+          "hypotheses": "The rank ranges over positive integers. A nonnegative interpretation of the original rank allows zero, whose conclusion is automatic.",
+          "reviewer": "site-review-n2VLXDfJZ9OUzmmhjETvOnXyMJcxLmmHbqxmJ6Q9TwA",
+          "scope": "The assertion concerns the odd-index sentence. The even-index sentence, Conjecture 6.3 and the classification requested in §7 are separate questions.",
+          "source_statement": "The requested assertion is the second sentence of Conjecture 6.4, §6.2 of arXiv:2511.03082v1, p. 20. Section 1 gives the defining coefficients and polynomial on p. 1."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the polynomial and the signed permutation group locally. A fixed TrureTuring import is used in the separate solution only.",
+        "domains": "The polynomial index and sum index are natural numbers. Coefficients lie in ℚ, while the Galois group acts on the splitting field and B_m acts on the signed labels.",
+        "evidence": {
+          "audit_sha256": "063dce9c2c4d527c02aa3b5de980d12ef2ff9a8af232f2ca5038cecff9eb95d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "820a00749e0dddf8dabd0d96da3c3da99f84bab6bcc4e2d6d0b096083d8c4c24"
+        },
+        "nonvacuity": "Every positive rank supplies a polynomial and a signed permutation group, with no auxiliary hypothesis. The disproof’s rank 24 is within the quantified range.",
+        "preparer": "site-publication-d4757c99e6650216f999b3bbedc7968070746f76",
+        "reviewer": "site-review-n2VLXDfJZ9OUzmmhjETvOnXyMJcxLmmHbqxmJ6Q9TwA",
+        "source_sha256": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1",
+        "target_digest": "9d2710ad1cb438c4c850d1082bd9f6e8e89460ffb70aedf3820ceacf85e5c113"
+      },
       "source": {
         "authors": [
           "Owen Levens"
@@ -34,7 +58,7 @@
         "revision": "d4757c99e6650216f999b3bbedc7968070746f76",
         "sha256": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d2710ad1cb438c4c850d1082bd9f6e8e89460ffb70aedf3820ceacf85e5c113"
     }
   }

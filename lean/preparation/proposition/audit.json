@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes k=0 and k=n, and for n=0 it consists of the single index 0 and gives the constant polynomial 1.",
+      "clause": "pascalian-polynomial",
+      "conclusion": "The binomial coefficient is cast into ℚ, embedded as a constant and multiplied by the monomial of exponent n−k.",
+      "definitions": "Finset.range (n + 1) gives exactly the coefficient range. On that range, natural subtraction is n−k and division by 2 is its floor after halving.",
+      "dependencies": "Mathlib provides Nat.choose, the finite range and the polynomial constant and indeterminate used in the definition.",
+      "hypotheses": "The stated range 0 ≤ k ≤ n holds through the summation index. The definition requires no extra premise on n.",
+      "nonvacuity": "The coefficient at k=0 is positive and the coefficient at k=n is 1, so the formula supplies the full polynomial of degree n.",
+      "quantifiers": "The definition ranges over every natural n and sums over each natural k from 0 through n, inclusive.",
+      "scope_and_credit": "The coefficients and the power convention are Levens’s definitions in §1, p. 1, with z represented by the Lean indeterminate X.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the omitted trivial rank the polynomial is linear and the splitting field is ℚ itself, giving the trivial automorphism group.",
+      "clause": "rational-galois-group",
+      "conclusion": "The rational splitting-field Galois group is the domain of the multiplicative equivalence asserted by the target.",
+      "definitions": "The polynomial lives in ℚ[X]. Its .Gal is the group of ℚ-algebra automorphisms of its splitting field.",
+      "dependencies": "The polynomial and its Galois group use Mathlib. The paper’s odd factorization explains why the rational root −1 adds no field extension.",
+      "hypotheses": "The base field is ℚ throughout. The conjecture does not assume irreducibility or a condition on the discriminant.",
+      "nonvacuity": "The group is defined at every positive rank, and a splitting field and its identity automorphism exist at every such rank.",
+      "quantifiers": "The splitting-field automorphism group is formed for each polynomial indexed by a rank in the conjecture.",
+      "scope_and_credit": "The base field and group agree with the opening of §6.2, p. 20, by Owen Levens, who discusses the same odd-index polynomial there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 the centralizer is the two permutations of one sign pair. For m=0 it has one element on the empty set.",
+      "clause": "signed-permutations",
+      "conclusion": "The centralizer consists of permutations of the sign pairs with an independent swap choice in each pair, giving the full signed permutation group B_m.",
+      "definitions": "Map Fin m to the labels 1 through m by adding one, identify Bool with the two signs and identify boolean swap with sign reversal.",
+      "dependencies": "Mathlib supplies permutation equivalences, the product permutation and Subgroup.centralizer. No Galois-group assumption enters this construction.",
+      "hypotheses": "Membership in the singleton centralizer requires commuting with the flip. The label set has cardinality m.",
+      "nonvacuity": "The identity belongs to the centralizer at every rank, and each independent sign flip supplies an element at a positive rank.",
+      "quantifiers": "The model uses all m labels, both signs at each label and every permutation commuting with the simultaneous sign flip.",
+      "scope_and_credit": "Levens names the hyperoctahedral group in §6.2 and uses its wreath-product realization. The signed set is the equivalent model used in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The missing odd index n=1 corresponds to rank zero, where the polynomial and signed group give the automatic case explained in the frozen README.",
+      "clause": "odd-index-conjecture",
+      "conclusion": "The target asserts an abstract group isomorphism, as in the conjecture. Within the signed-root embedding of §6.2, equality of finite group orders would give the full image.",
+      "definitions": "The target combines the rational Pascalian polynomial and the rank-m group with Nonempty of a multiplicative equivalence.",
+      "dependencies": "The positive target uses only Mathlib and its local definitions. The fixed upstream counterexample is a separate prior solution to its negation.",
+      "hypotheses": "The only rank hypothesis is 1 ≤ m, which excludes the automatic rank-zero case. No condition on the Galois group is assumed.",
+      "nonvacuity": "For example m=1 and m=24 both satisfy the bound, and the group equivalence has substantive content for the positive ranks.",
+      "quantifiers": "The target is universal in natural m with 1 ≤ m. Substitution of 2m+1 covers every odd index at least 3 exactly once.",
+      "scope_and_credit": "Owen Levens posed the odd-index sentence of Conjecture 6.4 on p. 20. The even-index first sentence and the classification question in §7 have their own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The README explains the automatic case exactly at n=1. Adding this case to the positive-rank universal statement yields the same conjecture.",
+      "clause": "rank-zero-boundary",
+      "conclusion": "The rank-zero group isomorphism holds because the linear polynomial splits over ℚ and the empty signed set has only its identity permutation.",
+      "definitions": "At m=0 the rational polynomial at n=1 is 1+z and Fin 0 × Bool is empty, making its permutation group trivial.",
+      "dependencies": "The boundary argument uses the definitions from §1 and the group model. The displayed Lean guard records the choice of positive ranks.",
+      "hypotheses": "Both conclusions at rank zero follow from the definitions alone. No field extension or separability hypothesis has to be added.",
+      "nonvacuity": "Every rank m≥1 is still tested, including m=24, so leaving the automatic case in the explanatory text preserves the scope of the disproof.",
+      "quantifiers": "The source phrase n=2m+1 can include m=0 under the nonnegative index convention. The target quantifies over the positive ranks.",
+      "scope_and_credit": "The rank-zero explanation is a consequence of Levens’s definitions and clarifies the scope of the odd sentence in §6.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "820a00749e0dddf8dabd0d96da3c3da99f84bab6bcc4e2d6d0b096083d8c4c24",
+  "repository": "lean4human/L4H-20261210-042037-F512-levens-odd-pascalian-galois-groups",
+  "reviewer_operation": "site-review-n2VLXDfJZ9OUzmmhjETvOnXyMJcxLmmHbqxmJ6Q9TwA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete odd-index sentence in §6.2, p. 20 is represented by the universal group-isomorphism assertion. The §1 coefficient and polynomial formulas, the rational base field from §6.2, the signed permutation model and the automatic rank-zero conclusion each have a correspondence row. The odd factorization in §4 explains the signed-pair interpretation. The adjoining even-index sentence is a separate claim. The decoded English and Chinese text each gives the same range and conclusion.",
+  "source_digest": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1",
+  "target_id": "proposition"
+}
