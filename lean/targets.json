@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042037-F512-levens-odd-pascalian-galois-groups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, define the Pascalian polynomial $P_n(z)$ by\n$$\n\\langle n,k\\rangle=\\binom{n}{\\lfloor(n-k)/2\\rfloor}\\quad(0\\le k\\le n),\\qquad\nP_n(z)=\\sum_{k=0}^{n}\\langle n,k\\rangle z^{n-k}.\n$$\nLevens conjectured that for every integer $m\\ge 1$ the Galois group over $\\mathbb{Q}$ of $P_{2m+1}(z)$ is isomorphic to the $m$th hyperoctahedral group $B_m$.",
+          "title": "Levens’s Conjecture 6.4 on odd-index Pascalian Galois groups",
+          "value": "The conjecture asks whether all permutations of the opposite root pairs and all independent sign changes occur as Galois automorphisms."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，定义 Pascalian 多项式 $P_n(z)$ 如下。\n$$\n\\langle n,k\\rangle=\\binom{n}{\\lfloor(n-k)/2\\rfloor}\\quad(0\\le k\\le n),\\qquad\nP_n(z)=\\sum_{k=0}^{n}\\langle n,k\\rangle z^{n-k}.\n$$\nLevens 猜想，对每个整数 $m\\ge 1$，$P_{2m+1}(z)$ 在 $\\mathbb{Q}$ 上的伽罗瓦群同构于秩为 $m$ 的超八面体群 $B_m$。",
+          "title": "Levens 猜想 6.4 的奇数下标条款（Pascalian 多项式的伽罗瓦群）",
+          "value": "该猜想询问伽罗瓦自同构能否实现所有相反根对的置换，以及对每对根独立变号的所有组合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Owen Levens"
+        ],
+        "locator": "§6.2, Conjecture 6.4, second sentence (printed and PDF p. 20). Definitions in §1 (p. 1) and the odd-index factorization in §4 (p. 10).",
+        "path": "README.md",
+        "prior_credit": "Owen Levens formulated the conjecture in arXiv:2511.03082v1. The cited TrureTuring declaration supplies a formal refutation of the odd-index clause using the counterexample at m = 24, n = 49.",
+        "revision": "d4757c99e6650216f999b3bbedc7968070746f76",
+        "sha256": "15849b10151493cd9bf39bb7b2b5a40b1b1a8a55a0810eb01d62cee64a71a3c1"
+      },
+      "state": "preparing",
+      "target_digest": "9d2710ad1cb438c4c850d1082bd9f6e8e89460ffb70aedf3820ceacf85e5c113"
+    }
+  }
 }
